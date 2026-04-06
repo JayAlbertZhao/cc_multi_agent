@@ -87,69 +87,103 @@ Targets: `planner`, `gen`/`generator`, `eval`/`evaluator` (spelling flexible).
 
 ## Usage
 
-### Quick Start (New Machine)
+### Start a New Project
 
 ```bash
-# 1. Clone the repo
-git clone https://github.com/JayAlbertZhao/cc_multi_agent.git
-cd cc_multi_agent
+# One-liner: download and run
+curl -fsSL https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/scripts/init-new-project.sh | bash -s my-project
 
-# 2. Create your local preference file (gitignored, won't be pushed)
+# Or with your own remote:
+curl -fsSL https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/scripts/init-new-project.sh | bash -s my-project https://github.com/YOU/my-project.git
+```
+
+<details>
+<summary>Script: init-new-project.sh</summary>
+
+```bash
+#!/bin/bash
+# Usage: ./init-new-project.sh <project-name> [remote-url]
+
+set -e
+
+PROJECT_NAME=${1:?Usage: $0 <project-name> [remote-url]}
+REMOTE_URL=$2
+
+echo "==> Cloning cc_multi_agent as $PROJECT_NAME..."
+git clone https://github.com/JayAlbertZhao/cc_multi_agent.git "$PROJECT_NAME"
+cd "$PROJECT_NAME"
+
+echo "==> Removing original remote..."
+git remote remove origin
+
+if [ -n "$REMOTE_URL" ]; then
+    echo "==> Setting new remote: $REMOTE_URL"
+    git remote add origin "$REMOTE_URL"
+fi
+
+echo "==> Creating preference.md from template..."
 cp .agents/preference.md.example .agents/preference.md
-# Or create manually — see template below
 
-# 3. Start Claude Code
+echo "==> Done. Opening Claude Code..."
 claude
 ```
 
-### preference.md Template
-
-Create `.agents/preference.md` with your local environment settings:
-
-```markdown
-# User Preferences
-
-## Environment Management
-- Use **conda** for environment management.
-- Default environment: `general` — use for most tasks.
-- If `general` lacks required packages:
-  1. Create new env: `conda create -n {project}_{purpose} python=3.x`
-  2. Install with `pip`. Reference versions from `general` first.
-  3. Document in project README.
-
-## Package Installation
-- Use `pip install` (not conda install).
-- Pin versions in `requirements.txt` after install.
-```
-
-### Use as Base for New Project
-
-```bash
-# Clone as your new project
-git clone https://github.com/JayAlbertZhao/cc_multi_agent.git my-new-project
-cd my-new-project
-
-# Remove origin, set your own remote
-git remote remove origin
-git remote add origin https://github.com/YOU/my-new-project.git
-
-# Create preference.md, start working
-# Your project's README.md won't conflict with CC_README.md
-```
+</details>
 
 ### Add to Existing Project
 
 ```bash
-# From your project root
-curl -O https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/CLAUDE.md
-mkdir -p .agents
-curl -o .agents/single.md https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/.agents/single.md
-curl -o .agents/generator.md https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/.agents/generator.md
-curl -o .agents/evaluator.md https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/.agents/evaluator.md
+# One-liner: run in your project root
+curl -fsSL https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/scripts/add-to-project.sh | bash
 
-# Create preference.md manually
-# Add .agents runtime files to your .gitignore
+# Or specify target directory:
+curl -fsSL https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/scripts/add-to-project.sh | bash -s /path/to/project
 ```
+
+<details>
+<summary>Script: add-to-project.sh</summary>
+
+```bash
+#!/bin/bash
+# Usage: ./add-to-project.sh [target-directory]
+
+set -e
+
+TARGET_DIR=${1:-.}
+cd "$TARGET_DIR"
+
+echo "==> Adding cc_multi_agent to: $(pwd)"
+
+curl -fsSL -O https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/CLAUDE.md
+mkdir -p .agents
+curl -fsSL -o .agents/single.md https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/.agents/single.md
+curl -fsSL -o .agents/generator.md https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/.agents/generator.md
+curl -fsSL -o .agents/evaluator.md https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/.agents/evaluator.md
+curl -fsSL -o .agents/preference.md.example https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/.agents/preference.md.example
+
+cp .agents/preference.md.example .agents/preference.md
+
+cat >> .gitignore << 'EOF'
+
+# cc_multi_agent runtime files
+.agents/plan.md
+.agents/sprint-contract.md
+.agents/progress.md
+.agents/feedback.md
+.agents/status.md
+.agents/preference.md
+EOF
+
+echo "==> Done. Opening Claude Code..."
+claude
+```
+
+</details>
+
+### After Setup
+
+1. Edit `.agents/preference.md` with your environment settings (conda envs, tooling, etc.)
+2. Describe your goal to Claude — Planner will select mode and begin
 
 ## Customization
 
