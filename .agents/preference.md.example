@@ -1,0 +1,18 @@
+# User Preferences
+
+This file is gitignored. Local environment and tooling preferences.
+
+## Environment Management
+
+- Use **conda** for environment management.
+- Default environment: `general` — use for most tasks.
+- If `general` lacks required packages or version conflicts arise:
+  1. Create new env: `conda create -n {project_name}_{purpose} python=3.x`
+  2. Install packages with `pip`. Reference versions from `general` env first to avoid conflicts.
+  3. Document the new env in project README under "Environment Setup".
+
+## Package Installation
+
+- Always use `pip install` (not conda install).
+- When hitting install issues, check `general` env for working versions: `pip list | grep {package}`.
+- Pin versions in `requirements.txt` after successful install.

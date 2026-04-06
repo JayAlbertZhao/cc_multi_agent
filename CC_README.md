@@ -87,10 +87,69 @@ Targets: `planner`, `gen`/`generator`, `eval`/`evaluator` (spelling flexible).
 
 ## Usage
 
-1. **Clone or copy** these files into your project root.
-2. **Edit `.agents/preference.md`** with your local environment preferences (conda envs, tooling, etc.).
-3. **Start Claude Code** in the project directory — it reads `CLAUDE.md` automatically.
-4. **Describe your goal** — Planner will select mode and begin.
+### Quick Start (New Machine)
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/JayAlbertZhao/cc_multi_agent.git
+cd cc_multi_agent
+
+# 2. Create your local preference file (gitignored, won't be pushed)
+cp .agents/preference.md.example .agents/preference.md
+# Or create manually — see template below
+
+# 3. Start Claude Code
+claude
+```
+
+### preference.md Template
+
+Create `.agents/preference.md` with your local environment settings:
+
+```markdown
+# User Preferences
+
+## Environment Management
+- Use **conda** for environment management.
+- Default environment: `general` — use for most tasks.
+- If `general` lacks required packages:
+  1. Create new env: `conda create -n {project}_{purpose} python=3.x`
+  2. Install with `pip`. Reference versions from `general` first.
+  3. Document in project README.
+
+## Package Installation
+- Use `pip install` (not conda install).
+- Pin versions in `requirements.txt` after install.
+```
+
+### Use as Base for New Project
+
+```bash
+# Clone as your new project
+git clone https://github.com/JayAlbertZhao/cc_multi_agent.git my-new-project
+cd my-new-project
+
+# Remove origin, set your own remote
+git remote remove origin
+git remote add origin https://github.com/YOU/my-new-project.git
+
+# Create preference.md, start working
+# Your project's README.md won't conflict with CC_README.md
+```
+
+### Add to Existing Project
+
+```bash
+# From your project root
+curl -O https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/CLAUDE.md
+mkdir -p .agents
+curl -o .agents/single.md https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/.agents/single.md
+curl -o .agents/generator.md https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/.agents/generator.md
+curl -o .agents/evaluator.md https://raw.githubusercontent.com/JayAlbertZhao/cc_multi_agent/main/.agents/evaluator.md
+
+# Create preference.md manually
+# Add .agents runtime files to your .gitignore
+```
 
 ## Customization
 
