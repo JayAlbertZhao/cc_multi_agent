@@ -1,0 +1,33 @@
+# Agent runtime files
+.agents/plan.md
+.agents/sprint-contract.md
+.agents/progress.md
+.agents/feedback.md
+.agents/status.md
+.agents/preference.md
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Environment
+.env
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
